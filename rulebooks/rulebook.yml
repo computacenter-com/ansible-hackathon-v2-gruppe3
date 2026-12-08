@@ -9,8 +9,8 @@
 
   rules:
     - name: API Endpoint not available
-      condition: event.payload.eventData["event.name"] is match ("Monitoring not available")
+      condition: true
       action:
         run_job_template:
-          name: "Trigger test playbook"
+          name: "Heal Problem"
           organization: "Default"
