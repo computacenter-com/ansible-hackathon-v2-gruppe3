@@ -1,0 +1,25 @@
+- name: Heal problem
+  gather_facts: false
+  hosts: localhost
+  vars:
+    easytrade_url: "https://easytrade.c615955b-d7c3-40de-b972-eee2cb46bbaa.dynatrace.training"
+  tasks:
+    - name: Log trigger
+      ansible.builtin.debug:
+        msg: "Triggered by '{{ event_name | default('n/a') }}' on {{ affected_host | default('n/a') }}"
+
+    - name: PUT feature flag
+      ansible.builtin.uri:
+        url: "{{ easytrade_url }}/feature-flag-service/v1/flags/high_cpu_usage"
+        method: PUT
+        headers:
+          Content-Type: application/json
+        body_format: json
+        body:
+          enabled: false
+        status_code: [200, 204]
+      register: easytrade_response
+
+    - name: Log response
+      ansible.builtin.debug:
+        msg: "Easytrade response: {{ easytrade_response.status }} - {{ easytrade_response.json | default('n/a') }}"

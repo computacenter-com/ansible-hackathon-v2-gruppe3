@@ -2,10 +2,13 @@
 version: 3
 images:
   base_image:
-    name: docker.io/redhat/ubi9:latest
+    name: registry.redhat.io/ansible-automation-platform-27/de-minimal-rhel9:1796208369
 dependencies:
-  ansible_core:
-    package_pip: ansible-core
-  ansible_runner:
-    package_pip: ansible-runner
+  python_interpreter:
+    package_system: "python3.12"
   galaxy: requirements.yml
+  exclude:
+    all_from_collections:
+      - ansible.eda
+options:
+  package_manager_path: /usr/bin/microdnf
